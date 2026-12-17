@@ -1,0 +1,6 @@
+{{- /* Formules $…$ et $$…$$ : rendues par KaTeX (HTML, avec MathML pour les lecteurs d'écran), feuille de style du thème. */ -}}
+{{- $opts := dict "displayMode" (eq .Type "block") "output" "htmlAndMathml" -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}{{- errorf "Formule illisible dans %s : %s" $.Position . -}}{{- else -}}{{- .Value -}}{{- end -}}
+{{- end -}}
+{{- partial "docs/shortcodes/katex" .Page -}}

@@ -1,0 +1,30 @@
+/* Polices et tailles : celles du thème hugo-book, non modifiées.
+   Pour les changer plus tard : --font-size dans :root, font-family sur body. */
+:root {
+  --v69: #3366CC;   /* couleur de la version 1969 dans l'interface */
+  --v72: #2B6A4A;   /* couleur de la version 1972 dans l'interface */
+}
+
+/* Étiquettes de version : <span class="v69">1969</span>, <span class="v72">1972</span>. */
+.v69, .v72 {
+  display: inline-block;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+.v69 { color: var(--v69); }
+.v72 { color: var(--v72); }
+
+/* Fiche d'en-tête d'étape : entrée, sortie, fichiers. */
+.fiche {
+  border-left: 3px solid #D6D6D6;
+  padding: 0.2rem 0 0.2rem 1rem;
+  margin: 1rem 0 1.5rem;
+  color: #444;
+}
+.fiche p { margin: 0.2rem 0; }
+
+/* Captures de l'interface : filet fin pour les détacher du fond blanc. */
+.markdown img { border: 1px solid #D6D6D6; margin: 0.5rem 0 1rem; }

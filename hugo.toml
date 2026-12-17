@@ -1,0 +1,42 @@
+baseURL = 'http://localhost:1313/'
+title = 'AAD69'
+theme = 'hugo-book'
+locale = 'fr'
+defaultContentLanguage = 'fr'
+copyright = 'Laboratoire MoDyCo, Université Paris Nanterre'
+
+[markup]
+[markup.goldmark.renderer]
+  unsafe = true
+# Formules : $…$ dans le texte, $$…$$ en bloc (rendu par KaTeX).
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    inline = [['$', '$']]
+    block = [['$$', '$$']]
+[markup.goldmark.extensions.typographer]
+  disable = true
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+[markup.highlight]
+  style = 'github'
+
+[menu]
+[[menu.after]]
+  name = 'Dépôt du code'
+  url = 'https://github.com/HugoDumoulin0/AAD69_reloaded'
+  weight = 10
+
+[params]
+  BookTheme = 'light'
+  BookToC = true
+  # Le menu de gauche est construit à partir de tout le dossier content/.
+  BookSection = '/'
+  BookSearch = true
+  BookComments = false
+  BookDateFormat = '2 January 2006'
+  # Permet d'écrire les liens entre pages en Markdown simple (page.md).
+  BookPortableLinks = 'warning'
+  # Formules en ligne et en bloc.
+  math = true
