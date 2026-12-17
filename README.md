@@ -99,3 +99,7 @@ hugo --minify
 ```
 
 Le site est produit dans `public/`. Ce dossier n'est pas versionné : il se régénère à chaque construction.
+
+## Publication
+
+Chaque push sur `main` construit et publie le site sur GitHub Pages via GitHub Actions. Dans les paramètres du dépôt, **Pages > Build and deployment > Source** doit être réglé sur **GitHub Actions**. Le workflow peut aussi être lancé manuellement depuis l'onglet Actions.
