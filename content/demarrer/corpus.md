@@ -5,7 +5,10 @@ weight: 3
 
 # Préparer un corpus
 
-Un **corpus**, au sens de l'AAD, est un ensemble de **discours** produits dans les mêmes conditions : plusieurs réponses à une même consigne, plusieurs interventions dans un même débat. La méthode compare les discours entre eux. Un corpus doit donc en contenir **au moins deux**.
+Chez Pêcheux, un **discours** ($D_x$) est défini par ses conditions de production : une même consigne, une même situation de débat. Le **corpus** ($C_x = D_{x1} \dots D_{xn}$) rassemble plusieurs **réalisations** de ce discours : plusieurs réponses à la même consigne, plusieurs interventions dans le même débat (annexe V, déf. 6). La méthode compare ces réalisations entre elles. Un corpus doit donc en contenir **au moins deux**.
+
+> [!NOTE]
+> **Vocabulaire de l'interface.** Dans l'interface, dans les tableaux CSV et dans l'export, une réalisation est appelée « discours » (« Discours 1 », colonne `discours`). Dans cette documentation, « réalisation » désigne un texte du corpus, et « discours » le discours $D_x$ au sens de Pêcheux.
 
 L'application accepte trois formats d'entrée.
 
@@ -17,11 +20,11 @@ L'application accepte trois formats d'entrée.
 
 ## Textes bruts
 
-Un discours par fichier texte (UTF-8), ou un discours par zone de saisie dans l'interface. Le **nom du discours** est le nom du fichier sans extension, ou le titre saisi. Deux discours ne peuvent pas porter le même nom.
+Une réalisation par fichier texte (UTF-8), ou une réalisation par zone de saisie dans l'interface (« Discours 1 », « Discours 2 »…). Son **nom** est le nom du fichier sans extension, ou le titre saisi. Deux réalisations ne peuvent pas porter le même nom.
 
 ## Fichiers CoNLL-U
 
-**CoNLL-U** est le format texte du projet Universal Dependencies (UD) : une ligne par mot, dix colonnes séparées par des tabulations, une ligne vide entre deux phrases. Un fichier `.conllu` correspond à un discours.
+**CoNLL-U** est le format texte du projet Universal Dependencies (UD) : une ligne par mot, dix colonnes séparées par des tabulations, une ligne vide entre deux phrases. Un fichier `.conllu` correspond à une réalisation.
 
 Le programme lit les colonnes `ID`, `FORM`, `LEMMA`, `UPOS`, `FEATS`, `HEAD` et `DEPREL`. Les colonnes `XPOS`, `DEPS` et `MISC` sont ignorées. Les mots composés (`2-3 du`) et les nœuds vides (`8.1`) sont sautés.
 
@@ -37,9 +40,9 @@ Deux fichiers : un pour les énoncés, un pour les relations. Ce parcours repren
 | --- | --- | --- |
 | `indice` | numéro de l'énoncé, unique dans tout le corpus | oui |
 | `F`, `D1`, `N1`, `V`, `ADV`, `PP`, `D2`, `N2_3` | les huit cases (voir [L'énoncé élémentaire](../methode/enonce.md)) | oui |
-| `discours` | nom du discours | non |
+| `discours` | nom de la réalisation d'où vient l'énoncé | non |
 
-Une case vide s'écrit `Ø`. Sans colonne `discours`, le programme ne sait pas quels énoncés viennent du même discours, et il les compare tous entre eux à l'étape 4.
+Une case vide s'écrit `Ø`. Sans colonne `discours`, le programme ne sait pas quels énoncés viennent de la même réalisation, et il les compare tous entre eux à l'étape 4.
 
 ```csv
 indice,F,D1,N1,V,ADV,PP,D2,N2_3,discours

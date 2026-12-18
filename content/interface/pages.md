@@ -42,7 +42,7 @@ La version affichée (1969, 1972 ou les deux) se choisit dans le bandeau du haut
 | **Linguiste** | 2 | lancer le linguiste LLM ; relire ses suggestions, déjà appliquées, et refuser ou corriger celles qui ne conviennent pas |
 | **Propositions** | 1-2 | consulter les phrases analysées |
 | **Énoncés** | 2 | consulter et corriger les énoncés ; trancher les anaphores ambiguës |
-| **Relations** | 3 | voir le graphe des relations de chaque discours, en deux vues (boîtes ou numéros) |
+| **Relations** | 3 | voir le graphe des relations de chaque réalisation, en deux vues (boîtes ou numéros) |
 | **Comparaison** | 4 | voir les zones de similitude, avec $P_1$, $P_2$ et le score |
 | **Domaines** | 5 | voir les chaînes et les domaines (1969), les domaines et le coefficient d'homogénéité (1972) |
 | **Regroupements** | 5 bis | regroupement hiérarchique, dendrogramme, accord avec les domaines |
@@ -56,11 +56,11 @@ Les pages **Linguiste** et **Propositions** n'apparaissent que si le corpus vien
 
 Trois onglets correspondent aux trois [formats d'entrée](../demarrer/corpus.md) : **Saisir ou ajouter des textes**, **Corpus déjà analysé (CoNLL-U)** et **Tables CSV**.
 
-Pour des textes, chaque discours a un nom et un texte. On peut coller le texte ou déposer des fichiers `.txt` ou `.md`. Le bouton **Ajouter un discours** ouvre un nouveau champ. **Analyser avec Stanza et charger** lance l'[étape 1](../etapes/1-analyse.md).
+Pour des textes, chaque réalisation (appelée « discours » dans l'interface, voir [Préparer un corpus](../demarrer/corpus.md)) a un nom et un texte. On peut coller le texte ou déposer des fichiers `.txt` ou `.md`. Le bouton **Ajouter un discours** ouvre un nouveau champ. **Analyser avec Stanza et charger** lance l'[étape 1](../etapes/1-analyse.md).
 
-![Saisie d'un discours](images/interface/corpus-saisie.png)
+![Saisie d'une réalisation](images/interface/corpus-saisie.png)
 
-Une fois le corpus chargé, la page résume le nombre de discours et de phrases. Si le corpus ne contient qu'un discours, un avertissement rappelle qu'aucune zone de similitude ne pourra être formée.
+Une fois le corpus chargé, la page résume le nombre de réalisations et de phrases. Si le corpus ne contient qu'une réalisation, un avertissement rappelle qu'aucune zone de similitude ne pourra être formée.
 
 ![Corpus chargé](images/interface/corpus-charge.png)
 
@@ -76,7 +76,7 @@ La ligne de résumé donne le nombre de suggestions appliquées et refusées, le
 
 Cette page est descriptive : elle ne modifie ni les énoncés ni les scores. Elle montre les prédicats repérés dans l'arbre de Stanza, une fois les rattachements du linguiste appliqués.
 
-À gauche, la liste des prédicats de chaque discours. À droite, pour le prédicat sélectionné : la phrase, son arbre de dépendances (arcs étiquetés avec les relations UD), sa position dans l'arbre, son sujet et les prédicats qui lui sont liés.
+À gauche, la liste des prédicats de chaque réalisation. À droite, pour le prédicat sélectionné : la phrase, son arbre de dépendances (arcs étiquetés avec les relations UD), sa position dans l'arbre, son sujet et les prédicats qui lui sont liés.
 
 ![Page Propositions](images/interface/propositions.png)
 
@@ -117,7 +117,7 @@ Le résumé donne le nombre de zones (quadruplets en 1972), la borne et la règl
 
 ## 7. Domaines
 
-Chaque domaine est présenté **par positions**, comme Pêcheux l'écrit dans l'annexe III (p. 125) : les termes rangés dans une même colonne, entre barres verticales, se substituent les uns aux autres d'un discours à l'autre. Les flèches portent les opérateurs. Les énoncés identiques sont regroupés sur une ligne, suivis de leur nombre (×2, ×6).
+Chaque domaine est présenté **par positions**, comme Pêcheux l'écrit dans l'annexe III (p. 125) : les termes rangés dans une même colonne, entre barres verticales, se substituent les uns aux autres d'une réalisation à l'autre. Les flèches portent les opérateurs. Les énoncés identiques sont regroupés sur une ligne, suivis de leur nombre (×2, ×6).
 
 En 1969, la page donne aussi le nombre de chaînes. En 1972, elle donne le coefficient d'homogénéité $h$. Voir l'[étape 5](../etapes/5-domaines.md).
 

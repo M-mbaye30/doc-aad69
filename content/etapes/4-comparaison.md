@@ -12,7 +12,7 @@ weight: 4
 
 </div>
 
-C'est la première étape automatique chez Pêcheux. Elle cherche, d'un discours à l'autre, des paires de relations construites de la même façon et dont les énoncés se ressemblent. Ces paires sont les **zones de similitude** (1969), que le manuel appelle **quadruplets** (1972) : deux relations, donc quatre énoncés.
+C'est la première étape automatique chez Pêcheux. Elle cherche, d'une réalisation à l'autre, des paires de relations construites de la même façon et dont les énoncés se ressemblent. Ces paires sont les **zones de similitude** (1969), que le manuel appelle **quadruplets** (1972) : deux relations, donc quatre énoncés.
 
 La procédure est la même pour les deux versions.
 
@@ -57,7 +57,7 @@ Cet algorithme est **désactivé par défaut** (choix D3) : $P = p$.
 Deux relations $E_i\ \psi\ E_k$ et $E_j\ \psi\ E_m$ forment une zone si :
 
 1. elles ont le **même opérateur** $\psi$ ;
-2. elles viennent de **discours différents** ;
+2. elles viennent de **deux réalisations différentes** du discours : ce sont deux occurrences de la même construction, dans deux textes du corpus ;
 3. leurs énoncés de gauche, puis leurs énoncés de droite, sont assez proches :
 
 $$P_1 + P_2 > 28 \qquad \text{avec } P_1 = P(E_i, E_j) \text{ et } P_2 = P(E_k, E_m)$$
@@ -80,7 +80,7 @@ Si les deux énoncés de gauche s'opposent déjà sur une paire de valeurs (par 
 | D4 | Borne = 28 | Valeur de l'annexe III, « la demi-somme des poids maximum de deux couples d'énoncés ». |
 | D5 | `*` dans PP compte comme une valeur identique (poids 3) | Nécessaire pour retrouver $p(32, 58) = 20$. |
 | D6 | Annulation de la différence répétée activée | Elle fait partie de l'Alg. 3, et l'annexe III ne dit pas l'avoir omise. |
-| D7 | Seulement des discours différents | Ce sont les écarts entre discours qui font apparaître les substitutions. |
+| D7 | Seulement des réalisations différentes | Ce sont les écarts d'une réalisation à l'autre qui font apparaître les substitutions. Deux relations d'un même texte ne sont pas comparées. |
 | D8 | $\varphi_\alpha$ ne forme pas de zone | C'est un ordre, pas une dépendance. |
 
 Les poids, la borne, D1, D3, D6 et D8 se changent dans les [réglages](../interface/reglages.md).

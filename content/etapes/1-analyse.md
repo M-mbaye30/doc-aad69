@@ -70,4 +70,4 @@ Le [linguiste LLM](../outils/linguiste-llm.md) peut compléter ou remplacer cett
 | Id | Choix | Raison |
 | --- | --- | --- |
 | AN1 | Les anaphores sont rétablies avant l'extraction | Manuel § 3.12. Désactivable dans les réglages. |
-| I7 | La table pronom → antécédent est gardée pour chaque discours | Affichage, vérification et export (`anaphores.csv`). |
+| I7 | La table pronom → antécédent est gardée pour chaque réalisation | Affichage, vérification et export (`anaphores.csv`). |

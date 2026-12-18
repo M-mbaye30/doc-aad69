@@ -5,7 +5,7 @@ weight: 3
 
 # La relation binaire
 
-Une **relation binaire** relie deux énoncés d'un même discours : un énoncé **dominant** $E_i$ et un énoncé **dépendant** $E_j$. On l'écrit
+Une **relation binaire** relie deux énoncés d'une même réalisation : un énoncé **dominant** $E_i$ et un énoncé **dépendant** $E_j$. On l'écrit
 
 $$E_i\ \psi\ E_j$$
 
@@ -43,13 +43,54 @@ Les connecteurs de 1972 s'écrivent tels quels (`01`, `22`…).
 
 ## Relations ajoutées par saturation
 
-Certaines relations ne se lisent pas directement dans la phrase : le livre demande de les ajouter (p. 62-63 et 82). C'est la **saturation**. Deux cas sont traités :
+### Le problème
 
-- l'ordre $\varphi_\alpha$ entre les énoncés qui dépendent d'un même énoncé ;
-- le sujet partagé par des verbes coordonnés.
+Le programme ne garde pas l'arbre de chaque phrase : il garde une **liste de relations binaires**, sans ordre. Pêcheux pose que cette liste doit suffire à reconstruire toute la structure du discours (postulats 8 à 12, p. 66-69). Or deux informations ne se lisent dans aucune relation prise isolément :
 
-Ces relations sont marquées `saturation = oui`. La marque ne change pas la relation elle-même : elle sert à la vérification.
+- **l'ordre** de deux énoncés qui dépendent du même énoncé ;
+- **le partage d'un sujet** entre deux verbes coordonnés.
+
+La **saturation** consiste à ajouter les relations qui portent ces informations (structure S3, p. 60-64 ; p. 82). Une liste ainsi complétée est dite **saturée**.
+
+### Cas 1 : l'ordre des dépendants (φα)
+
+Quand plusieurs énoncés dépendent directement d'un même énoncé, le programme les range dans l'ordre du texte et relie chaque énoncé au suivant par $\varphi_\alpha$.
+
+Exemple : « Le facteur qui était pressé perdit une lettre qui venait de loin. »
+
+| Relation | Origine |
+| --- | --- |
+| $E_1$ δ1 $E_2$ : (facteur perdre \* lettre) δ1 (facteur être \* pressé) | lue dans la phrase |
+| $E_1$ δ2 $E_3$ : (facteur perdre \* lettre) δ2 (lettre venir de loin) | lue dans la phrase |
+| $E_2$ φα $E_3$ | **ajoutée par saturation** |
+
+Avec trois dépendants $A$, $B$ et $C$, le programme ajoute $A$ φα $B$ et $B$ φα $C$ : chaque énoncé est relié au suivant, pas à tous les autres.
+
+### Cas 2 : le sujet partagé
+
+Quand deux verbes coordonnés ont le même sujet, ce qui précise ce sujet vaut pour les deux verbes. Le livre le note sur chacun (p. 82).
+
+Exemple (texte d'Alice) : « Le Valet de Cœur était enchaîné et encadré de deux soldats. »
+
+| Relation | Origine |
+| --- | --- |
+| (valet enchaîner) φ3 (valet encadrer de deux soldat) | lue dans la phrase : « et » |
+| (valet enchaîner) δ1 (valet ε de Cœur) | lue dans la phrase : « de Cœur » précise le sujet |
+| (valet encadrer de deux soldat) δ1 (valet ε de Cœur) | **ajoutée par saturation** |
+
+Sans la troisième relation, « de Cœur » ne serait rattaché qu'au premier verbe.
+
+### Dans le programme
+
+| | <span class="v69">1969</span> | <span class="v72">1972</span> |
+| --- | --- | --- |
+| Ordre des dépendants | φα | non noté : le manuel n'a pas de connecteur d'ordre |
+| Sujet partagé | δ1 | 01 |
+
+Les relations ajoutées par saturation sont marquées `saturation = oui` dans les tables et dans l'export. La marque ne change rien au calcul : elle permet de distinguer ce que la phrase dit de ce que le programme a complété.
+
+$\varphi_\alpha$ n'étant pas une dépendance, il ne forme pas de zone de similitude (choix D8) et n'entre pas dans les dépendances entre domaines (choix R2). Voir aussi le [glossaire](../reference/glossaire-relations.md#φα-la-relation-dordre).
 
 ## L'énoncé vide $E_\varphi$
 
-Le livre ouvre chaque discours par un énoncé vide : $E_\varphi\ \varphi_0\ E_1$ (postulat 7, p. 66). Le programme ne stocke pas cet énoncé. Ses huit cases vides seraient identiques d'un discours à l'autre et créeraient de fausses ressemblances à l'étape 4. On considère seulement que le premier énoncé de chaque discours en dépend.
+Le livre ouvre chaque réalisation par un énoncé vide, le blanc sémantique qui la sépare des autres : $E_\varphi\ \varphi_0\ E_1$ (postulat 7, p. 66). Le programme ne stocke pas cet énoncé. Ses huit cases vides seraient identiques d'une réalisation à l'autre et créeraient de fausses ressemblances à l'étape 4. On considère seulement que le premier énoncé de chaque réalisation en dépend.

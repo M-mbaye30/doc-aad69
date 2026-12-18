@@ -12,7 +12,7 @@ weight: 5
 
 </div>
 
-Un **domaine** rassemble des énoncés qui se substituent les uns aux autres d'un discours à l'autre. C'est le résultat central de la méthode. Les deux versions le construisent différemment.
+Un **domaine** rassemble des énoncés qui se substituent les uns aux autres d'une réalisation à l'autre. C'est le résultat central de la méthode. Les deux versions le construisent différemment.
 
 {{% tabs %}}
 {{% tab "1969 : chaînes" %}}
@@ -83,7 +83,7 @@ Le manuel mesure l'homogénéité de tout le corpus par un coefficient :
 
 $$h = \frac{\text{nombre de quadruplets formés}}{\text{nombre de paires de relations comparées}}$$
 
-Les paires comparées sont celles dont les relations viennent de discours différents. Les relations $\varphi_\alpha$ ne comptent pas, puisqu'elles ne peuvent pas former de quadruplet. $h = 1$ si chaque paire comparée forme un quadruplet : le corpus est alors homogène au maximum.
+Les paires comparées sont celles dont les relations viennent de réalisations différentes. Les relations $\varphi_\alpha$ ne comptent pas, puisqu'elles ne peuvent pas former de quadruplet. $h = 1$ si chaque paire comparée forme un quadruplet : le corpus est alors homogène au maximum.
 
 ### Choix de reconstruction
 
@@ -91,7 +91,7 @@ Les paires comparées sont celles dont les relations viennent de discours diffé
 | --- | --- | --- |
 | T1 | Transitivité **complète** | Pris à la lettre, le texte ne parle que d'un intermédiaire $R_3$, et le résultat dépendrait de l'ordre de traitement. |
 | T2 | On regroupe des relations, pas des chaînes | Le tableau des domaines (p. 51) a une relation par ligne. |
-| T3 | Dénominateur de $h$ = paires de discours différents | « le programme principal commence par comparer les relations binaires de chaque discours à celles de tous les autres discours » (p. 44). |
+| T3 | Dénominateur de $h$ = paires de relations de réalisations différentes | « le programme principal commence par comparer les relations binaires de chaque discours à celles de tous les autres discours » (p. 44). |
 
 {{% /tab %}}
 {{% /tabs %}}

@@ -12,7 +12,7 @@ weight: 3
 
 </div>
 
-Cette étape relie les énoncés d'un même discours (voir [La relation binaire](../methode/relations.md)).
+Cette étape relie les énoncés d'une même réalisation (voir [La relation binaire](../methode/relations.md)).
 
 ## Procédure
 
